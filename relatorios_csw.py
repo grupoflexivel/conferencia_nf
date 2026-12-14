@@ -1,17 +1,32 @@
 import pandas as pd
 from configs import COLUNAS_IMPORTADAS,valores_vazios
 from limpeza import limpar_chave_acesso,limpar_cnpj_cpf,limpar_numero_documento
+from excel_utils import ler_excel_com_colunas_obrigatorias
 
 def carregar_relatorio_csw(arquivo: str) -> pd.DataFrame:
-    return pd.read_excel(arquivo,
-                                        usecols=COLUNAS_IMPORTADAS["erp"],
-                                        skipfooter=1,
-                                        dtype={
-                                            "Documento" :str,
-                                            "©CNPJ/CPF/CEI": str,
-                                            "Chave Nf-e" :str
-                                        },
-                                        na_values=valores_vazios)
+    colunas_erp = COLUNAS_IMPORTADAS["erp"].copy()
+    cabecalho = pd.read_excel(arquivo, nrows=0).columns
+
+    # O Consistem passou a exportar "Valor Total" em vez de "Valor".
+    # Mantém a leitura dos relatórios antigos e normaliza ambos para o mesmo
+    # nome usado pelo restante do comparador.
+    if "Valor" not in cabecalho and "Valor Total" in cabecalho:
+        colunas_erp[colunas_erp.index("Valor")] = "Valor Total"
+
+    dataframe = ler_excel_com_colunas_obrigatorias(
+        arquivo,
+        usecols=colunas_erp,
+        colunas_cabecalho=cabecalho,
+        skipfooter=1,
+        dtype={
+            "Documento": str,
+            "©CNPJ/CPF/CEI": str,
+            "Chave Nf-e": str,
+        },
+        na_values=valores_vazios,
+    )
+
+    return dataframe.rename(columns={"Valor Total": "Valor"})
 
 
 def padronizar_colunas_csw(dataframe: pd.DataFrame) -> pd.DataFrame:

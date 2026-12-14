@@ -4,6 +4,7 @@ from configs import COLUNAS_IMPORTADAS,valores_vazios
 from seletor_unidade import selecionar_arquivos as selecionar_arquivos_gui
 from limpeza import converter_valor_monetario_brasileiro,limpar_numero_documento_servicos
 from io import StringIO
+from excel_utils import ler_excel_com_colunas_obrigatorias
 
 class LayoutFilialMG(LayoutBase):
     nome = "Filial_MG"
@@ -24,7 +25,7 @@ class LayoutFilialMG(LayoutBase):
     
     def carregar_relatorio_qive_filial(self,arquivo_qive):
 
-        dataframe = pd.read_excel(arquivo_qive,
+        dataframe = ler_excel_com_colunas_obrigatorias(arquivo_qive,
                                     sheet_name="relatorio",
                                     usecols=COLUNAS_IMPORTADAS["qive-filial"],
                                     dtype={
@@ -51,7 +52,7 @@ class LayoutFilialMG(LayoutBase):
     
     def carregar_relatorio_cte_filial(self,arquivo_cte_filial):
 
-        dataframe = pd.read_excel(arquivo_cte_filial,
+        dataframe = ler_excel_com_colunas_obrigatorias(arquivo_cte_filial,
                                     #sheet_name="relatorio",
                                     usecols=COLUNAS_IMPORTADAS["cte-filial"],
                                     dtype={
@@ -78,7 +79,7 @@ class LayoutFilialMG(LayoutBase):
         
     def carregar_relatorio_servico_filial(self,arquivo_servico):
 
-        df_notas_servico = pd.read_excel(arquivo_servico,
+        df_notas_servico = ler_excel_com_colunas_obrigatorias(arquivo_servico,
                                 usecols=COLUNAS_IMPORTADAS["servico"],
                                 dtype={
                                     "Número" :str,

@@ -4,6 +4,7 @@ from configs import COLUNAS_IMPORTADAS,valores_vazios
 from seletor_unidade import selecionar_arquivos as selecionar_arquivos_gui
 from limpeza import converter_valor_monetario_brasileiro,limpar_numero_documento_servicos
 from io import StringIO
+from excel_utils import ler_excel_com_colunas_obrigatorias
 
 class LayoutMatriz(LayoutBase):
     nome = "Matriz"
@@ -24,7 +25,7 @@ class LayoutMatriz(LayoutBase):
     
     def carregar_relatorio_sat_matriz(self,arquivo_sat):
 
-        df_notas_sat = pd.read_excel(arquivo_sat,
+        df_notas_sat = ler_excel_com_colunas_obrigatorias(arquivo_sat,
                                     usecols=COLUNAS_IMPORTADAS["sat"],
                                     dtype={
                                         "NumeroDocumento" :str,
@@ -72,7 +73,7 @@ class LayoutMatriz(LayoutBase):
     
     def carregar_relatorio_servico_matriz(self,arquivo_servico):
 
-        df_notas_servico = pd.read_excel(arquivo_servico,
+        df_notas_servico = ler_excel_com_colunas_obrigatorias(arquivo_servico,
                                 usecols=COLUNAS_IMPORTADAS["servico"],
                                 dtype={
                                     "Número" :str,

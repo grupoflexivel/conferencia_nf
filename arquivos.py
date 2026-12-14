@@ -1,4 +1,5 @@
 from configs import NOMES_ABAS_NO_EXCEL,COLUNAS_REPROCESSAMENTO
+from excel_utils import ler_excel_com_colunas_obrigatorias
 import pandas as pd
 import numpy as np
 from comparacao import remover_documentos_duplicados_reprocessamento
@@ -37,7 +38,7 @@ def carregar_notas_pendentes_mes_anterior(arquivo: str, nome_aba:str, colunas_im
     FileNotFoundError
         Se o caminho especificado em `arquivo` não for encontrado.
     """
-    dataframe = pd.read_excel(arquivo,
+    dataframe = ler_excel_com_colunas_obrigatorias(arquivo,
                               sheet_name=nome_aba,
                               usecols=colunas_importadas,
                               dtype=str)
